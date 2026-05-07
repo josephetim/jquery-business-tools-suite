@@ -8,16 +8,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/aesthetic.css" />
 </head>
-<body>
-  <header class="dashboard-header">
+<body class="dashboard-page" data-tool="00">
+  <header class="dashboard-header dashboard-hero">
     <div class="container">
-      <p class="eyebrow">Internal Product Toolkit</p>
-      <h1>jQuery Business Tools Suite</h1>
-      <p class="subtitle">Ten production-style mini applications for finance, operations, customer success, and growth teams.</p>
-      <div class="toolbar">
-        <input id="project-search" type="search" placeholder="Search by project, problem, or feature..." aria-label="Search projects" />
-      </div>
+      <article class="hero-panel">
+        <p class="eyebrow">Interactive Product Showcase</p>
+        <h1 class="hero-title gradient-headline">jQuery Business Tools Suite</h1>
+        <p class="hero-statement">10 practical jQuery business tools, redesigned as a futuristic interactive product suite.</p>
+        <div class="hero-toolbar">
+          <input id="project-search" type="search" placeholder="Search by project, problem, category, or feature..." aria-label="Search projects" />
+        </div>
+        <div class="stats-row">
+          <article class="stat-card">
+            <p class="stat-value">10</p>
+            <p class="stat-label">Tools</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-value">100%</p>
+            <p class="stat-label">Frontend</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-value">LocalStorage</p>
+            <p class="stat-label">Powered</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-value">jQuery</p>
+            <p class="stat-label">Driven</p>
+          </article>
+        </div>
+      </article>
     </div>
   </header>
 
@@ -25,7 +46,7 @@
     <section id="project-grid" class="project-grid" aria-live="polite"></section>
     <div id="dashboard-empty" class="empty-state hidden">
       <h3>No project matches</h3>
-      <p>Try a broader keyword like "sales", "inventory", or "audit".</p>
+      <p>Try broader keywords like sales, inventory, support, or audit.</p>
     </div>
   </main>
 
@@ -33,5 +54,6 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/utils.js"></script>
   <script src="assets/js/router.js"></script>
+  <script src="assets/js/aesthetic.js"></script>
 </body>
 </html>
