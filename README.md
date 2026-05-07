@@ -2,6 +2,8 @@
 
 A single repository containing 10 practical jQuery-based business mini applications, all linked from one landing dashboard.
 
+**Live Demo**:https://jquery-business-tools-suite.vercel.app/
+
 ## Stack
 
 - HTML5
