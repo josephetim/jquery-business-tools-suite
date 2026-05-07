@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Order Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a class="back-link" href="../../index.html">&larr; Back to dashboard</a>
+      <p class="eyebrow">Operations Tool</p>
+      <h1>Restaurant Order Manager</h1>
+      <p class="subtitle">Coordinate front-of-house and kitchen by tracking order status, priority, and prep time.</p>
+    </div>
+  </header>
+
+  <main class="project-shell">
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <p>New</p>
+        <h3 id="kpi-new">0</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Preparing</p>
+        <h3 id="kpi-preparing">0</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Ready</p>
+        <h3 id="kpi-ready">0</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Served</p>
+        <h3 id="kpi-served">0</h3>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Create Order</h2>
+      <div class="form-grid">
+        <div>
+          <label for="order-target">Table / Customer</label>
+          <input id="order-target" type="text" placeholder="Table 7 or John D." />
+        </div>
+        <div>
+          <label for="order-type">Order Type</label>
+          <select id="order-type">
+            <option>Dine-in</option>
+            <option>Takeout</option>
+            <option>Delivery</option>
+          </select>
+        </div>
+        <div>
+          <label for="order-priority">Priority</label>
+          <select id="order-priority">
+            <option>Normal</option>
+            <option>Rush</option>
+            <option>VIP</option>
+          </select>
+        </div>
+        <div class="full-width">
+          <label for="order-items">Items (comma separated)</label>
+          <input id="order-items" list="menu-suggestions" type="text" placeholder="Margherita Pizza, Tofu Stir Fry" />
+          <datalist id="menu-suggestions"></datalist>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button id="create-order" type="button">Create Order</button>
+      </div>
+      <p id="order-notice" class="notice"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Order Queue</h2>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search order, table, or customer" />
+        <select id="status-filter">
+          <option value="All">All statuses</option>
+          <option>New</option>
+          <option>Preparing</option>
+          <option>Ready</option>
+          <option>Served</option>
+          <option>Cancelled</option>
+        </select>
+        <select id="type-filter">
+          <option value="All">All types</option>
+          <option>Dine-in</option>
+          <option>Takeout</option>
+          <option>Delivery</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Target</th>
+              <th>Type</th>
+              <th>Items</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Elapsed</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="order-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card readme">
+      <h2 class="section-title">README</h2>
+      <p>Restaurant operations board for handling service pressure and kitchen throughput.</p>
+      <ul>
+        <li><strong>Business use:</strong> Keeps order states visible and helps teams prioritize urgent tickets.</li>
+        <li><strong>Key features:</strong> Priority labeling, queue filtering, elapsed order timers, status transitions.</li>
+        <li><strong>jQuery concepts:</strong> Timed re-rendering, form parsing, workflow state machine, localStorage persistence.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/utils.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+.adjust-cell {
+  min-width: 190px;
+}
+
+.adjust-cell .inline input {
+  width: 68px;
+}
+
+.status-pill {
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  font-weight: 700;
+}
+
+.status-pill.healthy {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-pill.low {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-pill.out {
+  background: #fee2e2;
+  color: #991b1b;
+}

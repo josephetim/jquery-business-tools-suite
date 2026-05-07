@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css" />
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a class="back-link" href="../../index.html">&larr; Back to dashboard</a>
+      <p class="eyebrow">Admin Tool</p>
+      <h1>Booking Calendar</h1>
+      <p class="subtitle">Reserve meeting spaces with conflict checks and status-based scheduling workflows.</p>
+    </div>
+  </header>
+
+  <main class="project-shell">
+    <section class="card">
+      <h2 class="section-title">Create Booking</h2>
+      <div class="form-grid">
+        <div>
+          <label for="booking-date">Date</label>
+          <input id="booking-date" type="text" placeholder="YYYY-MM-DD" />
+        </div>
+        <div>
+          <label for="booking-time">Time</label>
+          <select id="booking-time">
+            <option value="">Select time</option>
+            <option>09:00</option>
+            <option>09:30</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:30</option>
+            <option>16:00</option>
+          </select>
+        </div>
+        <div>
+          <label for="booking-room">Room</label>
+          <select id="booking-room">
+            <option value="">Select room</option>
+            <option>Atlas Room</option>
+            <option>Nova Room</option>
+            <option>Orion Room</option>
+          </select>
+        </div>
+        <div>
+          <label for="booking-team">Team</label>
+          <input id="booking-team" type="text" placeholder="Revenue Operations" />
+        </div>
+        <div>
+          <label for="booking-attendees">Attendees</label>
+          <input id="booking-attendees" type="number" min="1" value="4" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button id="create-booking" type="button">Create Booking</button>
+      </div>
+      <p id="booking-notice" class="notice"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Bookings</h2>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search team or booking id" />
+        <select id="room-filter">
+          <option value="All">All rooms</option>
+          <option>Atlas Room</option>
+          <option>Nova Room</option>
+          <option>Orion Room</option>
+        </select>
+        <select id="status-filter">
+          <option value="All">All statuses</option>
+          <option>Confirmed</option>
+          <option>Pending</option>
+          <option>Cancelled</option>
+        </select>
+        <input id="date-filter" type="text" placeholder="Filter by date" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Room</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Team</th>
+              <th>Attendees</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="booking-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card readme">
+      <h2 class="section-title">README</h2>
+      <p>Scheduling utility for internal room reservations with conflict prevention.</p>
+      <ul>
+        <li><strong>Business use:</strong> Prevent overlapping reservations and maintain a reliable booking log.</li>
+        <li><strong>Key features:</strong> Datepicker inputs, conflict validation, booking status actions, room/date filters.</li>
+        <li><strong>jQuery concepts:</strong> jQuery UI datepicker, reactive table rendering, validation with notices.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/utils.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

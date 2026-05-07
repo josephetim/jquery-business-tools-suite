@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Page Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css" />
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a class="back-link" href="../../index.html">&larr; Back to dashboard</a>
+      <p class="eyebrow">Content Tool</p>
+      <h1>Course Page Builder</h1>
+      <p class="subtitle">Build client-facing course pages with structured outcomes and module timelines.</p>
+    </div>
+  </header>
+
+  <main class="project-shell">
+    <section class="card split">
+      <div>
+        <h2 class="section-title">Page Builder</h2>
+        <div class="form-grid">
+          <div>
+            <label for="template-select">Start from Template</label>
+            <select id="template-select"></select>
+          </div>
+          <div>
+            <label for="course-title">Course Title</label>
+            <input id="course-title" type="text" />
+          </div>
+          <div>
+            <label for="course-subtitle">Subtitle</label>
+            <input id="course-subtitle" type="text" />
+          </div>
+          <div>
+            <label for="course-cta">CTA Label</label>
+            <input id="course-cta" type="text" value="Enroll Now" />
+          </div>
+          <div class="full-width">
+            <label for="course-hero">Hero Image URL</label>
+            <input id="course-hero" type="text" placeholder="https://images.example.com/course-hero.jpg" />
+          </div>
+        </div>
+
+        <h3 class="section-title">Learning Outcomes</h3>
+        <div class="inline">
+          <input id="outcome-input" type="text" placeholder="Add a measurable outcome" />
+          <button id="add-outcome" type="button">Add</button>
+        </div>
+        <ul id="outcome-list" class="sortable-list"></ul>
+
+        <h3 class="section-title">Modules</h3>
+        <div class="form-grid compact">
+          <div>
+            <label for="module-title">Module Title</label>
+            <input id="module-title" type="text" />
+          </div>
+          <div>
+            <label for="module-duration">Duration</label>
+            <input id="module-duration" type="text" placeholder="1 week" />
+          </div>
+          <div class="item-action">
+            <button id="add-module" type="button">Add Module</button>
+          </div>
+        </div>
+        <ul id="module-list" class="sortable-list"></ul>
+
+        <div class="form-actions">
+          <button id="save-draft" type="button">Save Draft</button>
+          <button id="export-html-btn" class="button secondary" type="button">Export HTML</button>
+        </div>
+        <p id="builder-notice" class="notice"></p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Live Preview</h2>
+        <article id="course-preview" class="preview"></article>
+        <label for="export-html" class="section-title">Exported Markup</label>
+        <textarea id="export-html" rows="8" placeholder="Click Export HTML to generate"></textarea>
+      </div>
+    </section>
+
+    <section class="card readme">
+      <h2 class="section-title">README</h2>
+      <p>Marketing and education utility for quickly producing structured course landing sections.</p>
+      <ul>
+        <li><strong>Business use:</strong> Helps teams ship polished course pages without manual HTML editing.</li>
+        <li><strong>Key features:</strong> Template starter data, sortable outcomes/modules, live preview, markup export.</li>
+        <li><strong>jQuery concepts:</strong> jQuery UI sortable lists, live DOM updates, serialization, localStorage drafts.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/utils.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

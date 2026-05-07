@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecommerce Checkout Auditor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a class="back-link" href="../../index.html">&larr; Back to dashboard</a>
+      <p class="eyebrow">Growth Tool</p>
+      <h1>Ecommerce Checkout Auditor</h1>
+      <p class="subtitle">Audit checkout sessions to isolate failure points by device, payment method, and funnel step.</p>
+    </div>
+  </header>
+
+  <main class="project-shell">
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <p>Sessions</p>
+        <h3 id="kpi-sessions">0</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Conversion Rate</p>
+        <h3 id="kpi-conversion">0%</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Avg Completed Cart</p>
+        <h3 id="kpi-avg-cart">$0.00</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Top Failure</p>
+        <h3 id="kpi-top-failure">-</h3>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Checkout Session Audit</h2>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search session, country, or error" />
+        <select id="device-filter">
+          <option value="All">All devices</option>
+          <option>Desktop</option>
+          <option>Mobile</option>
+          <option>Tablet</option>
+        </select>
+        <select id="payment-filter">
+          <option value="All">All payments</option>
+          <option>Card</option>
+          <option>PayPal</option>
+          <option>Apple Pay</option>
+        </select>
+        <select id="step-filter">
+          <option value="All">All steps</option>
+          <option>Shipping</option>
+          <option>Review</option>
+          <option>Payment</option>
+          <option>Completed</option>
+        </select>
+        <select id="severity-filter">
+          <option value="All">All severities</option>
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+          <option>Critical</option>
+          <option>Unflagged</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Session</th>
+              <th>Device</th>
+              <th>Payment</th>
+              <th>Cart</th>
+              <th>Reached</th>
+              <th>Error</th>
+              <th>Severity</th>
+              <th>Note</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="session-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card readme">
+      <h2 class="section-title">README</h2>
+      <p>Operational analytics panel for diagnosing checkout friction and prioritizing fixes.</p>
+      <ul>
+        <li><strong>Business use:</strong> Enables growth and product teams to identify where buyers abandon checkout.</li>
+        <li><strong>Key features:</strong> Funnel KPIs, multi-dimensional filters, session issue tagging, persistent notes.</li>
+        <li><strong>jQuery concepts:</strong> Modal workflows, computed metrics, merged session + annotation state.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="flag-modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h3>Flag Checkout Issue</h3>
+      <p id="modal-session-label" class="muted"></p>
+      <div class="form-grid">
+        <div>
+          <label for="modal-severity">Severity</label>
+          <select id="modal-severity">
+            <option value="">Unflagged</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+            <option>Critical</option>
+          </select>
+        </div>
+        <div class="full-width">
+          <label for="modal-note">Investigation Note</label>
+          <textarea id="modal-note" rows="3" placeholder="Describe why this session needs action"></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button id="save-flag" type="button">Save Flag</button>
+        <button id="clear-flag" class="button secondary" type="button">Clear Flag</button>
+        <button id="close-modal" class="button secondary" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/utils.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

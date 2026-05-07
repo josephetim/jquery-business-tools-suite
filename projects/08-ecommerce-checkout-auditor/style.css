@@ -1,0 +1,44 @@
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.severity {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+}
+
+.severity.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.severity.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.severity.high {
+  background: #fed7aa;
+  color: #9a3412;
+}
+
+.severity.critical {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.severity.unflagged {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.step-chip {
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  background: #e9f0fa;
+  color: #1d4ed8;
+}

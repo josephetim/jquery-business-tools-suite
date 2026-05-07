@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website SEO Audit Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css" />
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a class="back-link" href="../../index.html">&larr; Back to dashboard</a>
+      <p class="eyebrow">Marketing Tool</p>
+      <h1>Website SEO Audit Panel</h1>
+      <p class="subtitle">Run fast SEO diagnostics on pages and save snapshots for optimization follow-up.</p>
+    </div>
+  </header>
+
+  <main class="project-shell">
+    <section class="card">
+      <h2 class="section-title">Run Audit</h2>
+      <div class="toolbar">
+        <input id="page-url" type="text" placeholder="https://northwind.example.com/pricing" />
+        <button id="run-audit" type="button">Run SEO Audit</button>
+        <button id="save-audit" class="button secondary" type="button">Save Snapshot</button>
+      </div>
+      <p id="seo-notice" class="notice"></p>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <p>SEO Score</p>
+        <h3 id="kpi-score">0</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Pass Checks</p>
+        <h3 id="kpi-pass">0</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Warnings</p>
+        <h3 id="kpi-warn">0</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Failures</p>
+        <h3 id="kpi-fail">0</h3>
+      </article>
+    </section>
+
+    <section class="card split">
+      <div>
+        <h2 class="section-title">Audit Results</h2>
+        <div class="toolbar">
+          <select id="status-filter">
+            <option value="All">All statuses</option>
+            <option>Pass</option>
+            <option>Warn</option>
+            <option>Fail</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Check</th>
+                <th>Value</th>
+                <th>Status</th>
+                <th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody id="audit-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title">Saved Snapshots</h2>
+        <div id="audit-history" class="history-list"></div>
+      </div>
+    </section>
+
+    <section class="card readme">
+      <h2 class="section-title">README</h2>
+      <p>Rule-based SEO checker for content and technical quality monitoring.</p>
+      <ul>
+        <li><strong>Business use:</strong> Helps marketers quickly spot metadata, content structure, and performance gaps.</li>
+        <li><strong>Key features:</strong> Weighted score, pass/warn/fail checks, issue filtering, snapshot history.</li>
+        <li><strong>jQuery concepts:</strong> Autocomplete, rule engines, dynamic badges, localStorage audit archives.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/utils.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

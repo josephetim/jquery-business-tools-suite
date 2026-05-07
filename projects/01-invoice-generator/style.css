@@ -1,0 +1,42 @@
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.compact {
+  align-items: end;
+  margin-top: 14px;
+}
+
+.item-action {
+  display: flex;
+  align-items: end;
+}
+
+.totals {
+  border: 1px solid #d8e9e7;
+}
+
+.totals h3 {
+  margin-bottom: 10px;
+}
+
+.totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.totals-row.grand {
+  font-size: 1.08rem;
+  border-bottom: 0;
+  padding-top: 12px;
+}
+
+.history {
+  margin-top: 12px;
+}
+
+#history-search {
+  margin-bottom: 12px;
+}

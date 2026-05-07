@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/global.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a class="back-link" href="../../index.html">&larr; Back to dashboard</a>
+      <p class="eyebrow">Finance Tool</p>
+      <h1>Expense Analyzer</h1>
+      <p class="subtitle">Track departmental expenses, reimbursement exposure, and category-level spending patterns.</p>
+    </div>
+  </header>
+
+  <main class="project-shell">
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <p>Total Spend (Filtered)</p>
+        <h3 id="kpi-total">$0.00</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Reimbursable</p>
+        <h3 id="kpi-reimbursable">$0.00</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Pending Approval</p>
+        <h3 id="kpi-pending">$0.00</h3>
+      </article>
+      <article class="kpi-card">
+        <p>Top Category</p>
+        <h3 id="kpi-top-category">-</h3>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Add Expense</h2>
+      <div class="form-grid">
+        <div>
+          <label for="expense-date">Date</label>
+          <input id="expense-date" type="date" />
+        </div>
+        <div>
+          <label for="expense-department">Department</label>
+          <input id="expense-department" type="text" placeholder="Marketing" />
+        </div>
+        <div>
+          <label for="expense-category">Category</label>
+          <input id="expense-category" type="text" placeholder="Advertising" />
+        </div>
+        <div>
+          <label for="expense-vendor">Vendor</label>
+          <input id="expense-vendor" type="text" placeholder="Vendor name" />
+        </div>
+        <div>
+          <label for="expense-amount">Amount</label>
+          <input id="expense-amount" type="number" min="0.01" step="0.01" />
+        </div>
+        <div>
+          <label for="expense-status">Status</label>
+          <select id="expense-status">
+            <option>Pending</option>
+            <option>Approved</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <label class="inline">
+          <input id="expense-reimbursable" type="checkbox" />
+          Reimbursable
+        </label>
+        <button id="add-expense" type="button">Add Expense</button>
+      </div>
+      <p id="expense-notice" class="notice"></p>
+    </section>
+
+    <section class="card split">
+      <div>
+        <h2 class="section-title">Expenses</h2>
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Search vendor or id" />
+          <input id="month-filter" type="month" />
+          <select id="department-filter"></select>
+          <select id="category-filter"></select>
+          <select id="sort-by">
+            <option value="date-desc">Newest first</option>
+            <option value="date-asc">Oldest first</option>
+            <option value="amount-desc">Amount high-low</option>
+            <option value="amount-asc">Amount low-high</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Department</th>
+                <th>Category</th>
+                <th>Vendor</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="expense-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title">Category Spend Mix</h2>
+        <div id="category-bars" class="bars"></div>
+      </div>
+    </section>
+
+    <section class="card readme">
+      <h2 class="section-title">README</h2>
+      <p>Financial analysis panel for monitoring cost centers and approvals.</p>
+      <ul>
+        <li><strong>Business use:</strong> Gives finance teams a fast view of where money is going and what remains pending.</li>
+        <li><strong>Key features:</strong> Flexible filters, reimbursement totals, category-level breakdown, and status actions.</li>
+        <li><strong>jQuery concepts:</strong> Multi-criteria filtering, computed analytics, table and chart rendering, persistence.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/utils.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
